@@ -1,0 +1,3 @@
+- Bug Register & Login. Only register works.
+- Create /top, /offers/ routes
+- Search function, filter, search by, etc.

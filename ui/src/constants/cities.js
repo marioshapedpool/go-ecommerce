@@ -1,0 +1,48 @@
+const mexicanStates = [
+  "Aguascalientes",
+  "Baja California",
+  "Baja California Sur",
+  "Campeche",
+  "Chiapas",
+  "Chihuahua",
+  "Coahuila de Zaragoza",
+  "Colima",
+  "Ciudad de México",
+  "Durango",
+  "Guanajuato",
+  "Guerrero",
+  "Hidalgo",
+  "Jalisco",
+  "Estado de México",
+  "Michoacán de Ocampo",
+  "Morelos",
+  "Nayarit",
+  "Nuevo León",
+  "Oaxaca",
+  "Puebla",
+  "Querétaro",
+  "Quintana Roo",
+  "San Luis Potosí",
+  "Sinaloa",
+  "Sonora",
+  "Tabasco",
+  "Tamaulipas",
+  "Tlaxcala",
+  "Veracruz de Ignacio de la Llave",
+  "Yucatán",
+  "Zacatecas",
+];
+
+const citiesByState = {
+  Puebla: ["Puebla", "Cholula", "Atlixco", "Tehuacán"],
+  "Ciudad de México": [
+    "Azcapotzalco",
+    "Benito Juárez",
+    "Coyoacán",
+    "Cuauhtémoc",
+    "Gustavo A. Madero",
+  ],
+  Jalisco: ["Guadalajara", "Zapopan", "Tlajomulco de Zúñiga"],
+};
+
+export { mexicanStates, citiesByState };

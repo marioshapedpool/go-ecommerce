@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperación de Contraseña - {{.CompanyName}}</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0a0a0a 0%,
+          #1a1a1a 50%,
+          #2a2a2a 100%
+        );
+        color: #333333;
+        line-height: 1.6;
+        padding: 0;
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      .email-container {
+        max-width: 680px;
+        margin: 40px auto;
+        background: linear-gradient(145deg, #ffffff 0%, #fefefe 100%);
+        border-radius: 0;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25),
+          0 0 0 1px rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .luxury-border {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          #d4af37 0%,
+          #ffd700 50%,
+          #d4af37 100%
+        );
+      }
+
+      .header {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        text-align: center;
+        padding: 60px 40px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: radial-gradient(
+            circle at 20% 80%,
+            rgba(212, 175, 55, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 215, 0, 0.1) 0%,
+            transparent 50%
+          );
+      }
+
+      .logo-container {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 30px;
+      }
+
+      .logo-placeholder {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #d4af37, #ffd700);
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .logo-placeholder::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+      }
+
+      .header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 2;
+        letter-spacing: 0.5px;
+      }
+
+      .header p {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 300;
+        position: relative;
+        z-index: 2;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .content {
+        padding: 60px 50px;
+        background: #ffffff;
+        position: relative;
+      }
+
+      .fragrance-accent {
+        position: absolute;
+        top: -2px;
+        right: 40px;
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(
+          135deg,
+          rgba(212, 175, 55, 0.1),
+          rgba(255, 215, 0, 0.1)
+        );
+        border-radius: 50%;
+        opacity: 0.5;
+      }
+
+      .greeting {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 25px;
+        color: #1a1a1a;
+        position: relative;
+        z-index: 2;
+      }
+
+      .message {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 35px;
+        color: #4a4a4a;
+        position: relative;
+        z-index: 2;
+        font-weight: 400;
+      }
+
+      .message strong {
+        color: #d4af37;
+        font-weight: 600;
+      }
+
+      .cta-container {
+        text-align: center;
+        margin: 50px 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .cta-button {
+        background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+        color: #1a1a1a !important;
+        padding: 18px 40px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 0;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .cta-button:hover::before {
+        left: 100%;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 175, 55, 0.3),
+          transparent
+        );
+        margin: 40px 0;
+      }
+
+      .alternative-link {
+        background: linear-gradient(135deg, #f8f9fa, #ffffff);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        padding: 25px;
+        border-radius: 0;
+        font-size: 14px;
+        color: #666666;
+        margin-bottom: 35px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .alternative-link::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #d4af37, #ffd700);
+      }
+
+      .alternative-link p {
+        margin-bottom: 10px;
+        font-weight: 500;
+      }
+
+      .alternative-link a {
+        word-break: break-all;
+        color: #d4af37;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .alternative-link a:hover {
+        color: #b8941f;
+      }
+
+      .security-info {
+        background: linear-gradient(135deg, #f8f9fa, #ffffff);
+        border-left: 4px solid #d4af37;
+        padding: 30px;
+        border-radius: 0;
+        font-size: 14px;
+        color: #555555;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .security-info p {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        line-height: 1.6;
+      }
+
+      .security-info p:last-child {
+        margin-bottom: 0;
+      }
+
+      .security-info strong {
+        color: #d4af37;
+        font-weight: 600;
+      }
+
+      .icon {
+        margin-right: 10px;
+        font-weight: 600;
+        color: #d4af37;
+        min-width: 20px;
+      }
+
+      .bottle-decoration {
+        position: absolute;
+        bottom: 20px;
+        left: 30px;
+        width: 60px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          rgba(212, 175, 55, 0.1),
+          rgba(255, 215, 0, 0.1)
+        );
+        border-radius: 0 0 30px 30px;
+        opacity: 0.3;
+      }
+
+      .bottle-decoration::before {
+        content: "";
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 15px;
+        background: rgba(212, 175, 55, 0.2);
+        border-radius: 3px 3px 0 0;
+      }
+
+      .footer {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        text-align: center;
+        padding: 40px 30px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+        position: relative;
+      }
+
+      .footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 175, 55, 0.5),
+          transparent
+        );
+      }
+
+      .footer p {
+        margin-bottom: 8px;
+        line-height: 1.6;
+      }
+
+      .footer p:last-child {
+        margin-bottom: 0;
+      }
+
+      .company-name {
+        font-weight: 600;
+        color: #d4af37;
+        font-family: "Playfair Display", serif;
+        letter-spacing: 0.5px;
+      }
+
+      .support-email {
+        color: #d4af37;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .support-email:hover {
+        color: #ffd700;
+      }
+
+      @media (max-width: 768px) {
+        .email-container {
+          margin: 10px;
+          border-radius: 0;
+        }
+
+        .header {
+          padding: 40px 25px 60px;
+        }
+
+        .header h1 {
+          font-size: 24px;
+        }
+
+        .content {
+          padding: 40px 25px;
+        }
+
+        .greeting {
+          font-size: 20px;
+        }
+
+        .cta-button {
+          padding: 16px 30px;
+          font-size: 15px;
+        }
+
+        .logo-placeholder {
+          width: 100px;
+          height: 100px;
+        }
+
+        .bottle-decoration {
+          display: none;
+        }
+
+        .fragrance-accent {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .content {
+          padding: 30px 20px;
+        }
+
+        .header {
+          padding: 30px 20px 40px;
+        }
+
+        .security-info,
+        .alternative-link {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-container">
+      <div class="luxury-border"></div>
+
+      <div class="header">
+        <div class="logo-container">
+          <div class="logo-placeholder">
+            <!-- Aquí puedes reemplazar con tu logo: <img src="tu-logo.png" alt="{{.CompanyName}}" style="width: 80px; height: auto;"> -->
+          </div>
+        </div>
+        <h1>Recuperación de Contraseña</h1>
+        <p>Restablece el acceso a tu cuenta de manera segura</p>
+      </div>
+
+      <div class="content">
+        <div class="fragrance-accent"></div>
+        <div class="bottle-decoration"></div>
+
+        <div class="greeting">Estimado/a {{.UserName}},</div>
+
+        <div class="message">
+          Hemos recibido una solicitud para restablecer la contraseña de tu
+          cuenta asociada al correo electrónico <strong>{{.Email}}</strong>.
+          Para proceder con el restablecimiento de forma segura, utiliza el
+          enlace proporcionado a continuación.
+        </div>
+
+        <div class="cta-container">
+          <a href="{{.ResetURL}}" class="cta-button">
+            Restablecer Contraseña
+          </a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="alternative-link">
+          <p>
+            Si el botón no funciona correctamente, copia y pega el siguiente
+            enlace en tu navegador:
+          </p>
+          <a href="{{.ResetURL}}">{{.ResetURL}}</a>
+        </div>
+
+        <div class="security-info">
+          <p>
+            <span class="icon">🔒</span>Este enlace de recuperación expirará en
+            <strong>{{.ExpirationTime}}</strong> por razones de seguridad.
+          </p>
+          <p>
+            <span class="icon">🛡️</span>Si no solicitaste este restablecimiento,
+            puedes ignorar este mensaje de forma segura.
+          </p>
+          <p>
+            <span class="icon">🔐</span>Tu contraseña actual permanecerá activa
+            hasta que completes el proceso de cambio.
+          </p>
+          <p>
+            <span class="icon">⚠️</span>Por tu seguridad, nunca compartas este
+            enlace con terceros.
+          </p>
+        </div>
+
+        <div class="message">
+          Si necesitas asistencia adicional o tienes alguna pregunta sobre tu
+          cuenta, no dudes en contactar a nuestro equipo de atención al cliente.
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>
+          Este es un mensaje automático, por favor no responda a este correo
+          electrónico.
+        </p>
+        <p>
+          © {{.Year}} <span class="company-name">{{.CompanyName}}</span>. Todos
+          los derechos reservados.
+        </p>
+        <p>
+          Soporte:
+          <a href="mailto:{{.SupportEmail}}" class="support-email"
+            >{{.SupportEmail}}</a
+          >
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
